@@ -1,0 +1,909 @@
+{
+  "feature_set": "practical_20",
+  "features": [
+    "age",
+    "alcohol_frequency",
+    "weight_to_highest_ratio",
+    "systolic_mean",
+    "waist_height_ratio",
+    "bmi",
+    "sex",
+    "education",
+    "reported_weight_change_10y_kg",
+    "cigarettes_per_smoking_day",
+    "frozen_meals_pizza_30d",
+    "highest_ever_weight_kg",
+    "sleep_workday_hours",
+    "self_suspected_gum_disease",
+    "height_cm",
+    "drinks_per_drinking_day",
+    "family_diabetes",
+    "sleep_problems_or_oversleep_frequency",
+    "self_rated_diet_quality",
+    "weight_kg"
+  ],
+  "final_blend_config": {
+    "model": "blend_50_logreg_50_catboost",
+    "weights": {
+      "logreg": 0.5,
+      "catboost": 0.5
+    },
+    "locked_threshold": 0.319
+  },
+  "cv_overview": [
+    {
+      "model": "LogReg",
+      "threshold": 0.313,
+      "roc_auc": 0.7626,
+      "pr_auc": 0.5448,
+      "f2": 0.6439,
+      "recall": 0.6966,
+      "specificity": 0.7003,
+      "precision": 0.4944,
+      "tp": 2553,
+      "fp": 2611,
+      "tn": 6102,
+      "fn": 1112,
+      "brier": 0.1723
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.343,
+      "roc_auc": 0.761,
+      "pr_auc": 0.5414,
+      "f2": 0.6372,
+      "recall": 0.6876,
+      "specificity": 0.7024,
+      "precision": 0.4929,
+      "tp": 2520,
+      "fp": 2593,
+      "tn": 6120,
+      "fn": 1145,
+      "brier": 0.1726
+    },
+    {
+      "model": "CatBoost",
+      "threshold": 0.326,
+      "roc_auc": 0.7641,
+      "pr_auc": 0.544,
+      "f2": 0.6438,
+      "recall": 0.6963,
+      "specificity": 0.7008,
+      "precision": 0.4947,
+      "tp": 2552,
+      "fp": 2607,
+      "tn": 6106,
+      "fn": 1113,
+      "brier": 0.1718
+    },
+    {
+      "model": "Blend (50% LR + 50% CB)",
+      "threshold": 0.319,
+      "roc_auc": 0.7665,
+      "pr_auc": 0.549,
+      "f2": 0.6462,
+      "recall": 0.6993,
+      "specificity": 0.7007,
+      "precision": 0.4956,
+      "tp": 2563,
+      "fp": 2608,
+      "tn": 6105,
+      "fn": 1102,
+      "brier": 0.171
+    }
+  ],
+  "catboost_treeshap_ranking": [
+    {
+      "rank": 1,
+      "feature": "age",
+      "mean_abs_shap": 0.5994,
+      "mean_shap": 0.0078,
+      "value_shap_corr": 0.973,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 2,
+      "feature": "waist_height_ratio",
+      "mean_abs_shap": 0.1955,
+      "mean_shap": 0.0009,
+      "value_shap_corr": 0.8845,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 3,
+      "feature": "alcohol_frequency",
+      "mean_abs_shap": 0.1517,
+      "mean_shap": -0.0001,
+      "value_shap_corr": -0.9379,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 4,
+      "feature": "weight_to_highest_ratio",
+      "mean_abs_shap": 0.1483,
+      "mean_shap": -0.0002,
+      "value_shap_corr": 0.8775,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 5,
+      "feature": "systolic_mean",
+      "mean_abs_shap": 0.1438,
+      "mean_shap": 0.0005,
+      "value_shap_corr": 0.8001,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 6,
+      "feature": "sex",
+      "mean_abs_shap": 0.1301,
+      "mean_shap": 0.0075,
+      "value_shap_corr": 0.9624,
+      "risk_direction": "increases risk",
+      "coding": "1 = Male, 0 = Female"
+    },
+    {
+      "rank": 7,
+      "feature": "bmi",
+      "mean_abs_shap": 0.1122,
+      "mean_shap": 0.004,
+      "value_shap_corr": 0.9432,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 8,
+      "feature": "education",
+      "mean_abs_shap": 0.11,
+      "mean_shap": -0.0007,
+      "value_shap_corr": -0.9302,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 9,
+      "feature": "reported_weight_change_10y_kg",
+      "mean_abs_shap": 0.1094,
+      "mean_shap": -0.0076,
+      "value_shap_corr": 0.8454,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 10,
+      "feature": "self_suspected_gum_disease",
+      "mean_abs_shap": 0.1088,
+      "mean_shap": 0.002,
+      "value_shap_corr": 0.2723,
+      "risk_direction": "increases risk",
+      "coding": "1 = Yes, 0 = No"
+    },
+    {
+      "rank": 11,
+      "feature": "cigarettes_per_smoking_day",
+      "mean_abs_shap": 0.0785,
+      "mean_shap": 0.0014,
+      "value_shap_corr": 0.4503,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 12,
+      "feature": "family_diabetes",
+      "mean_abs_shap": 0.0763,
+      "mean_shap": 0.0022,
+      "value_shap_corr": 0.9646,
+      "risk_direction": "increases risk",
+      "coding": "1 = Yes, 0 = No"
+    },
+    {
+      "rank": 13,
+      "feature": "frozen_meals_pizza_30d",
+      "mean_abs_shap": 0.069,
+      "mean_shap": -0.0003,
+      "value_shap_corr": -0.5439,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 14,
+      "feature": "weight_kg",
+      "mean_abs_shap": 0.0573,
+      "mean_shap": -0.0012,
+      "value_shap_corr": 0.8705,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 15,
+      "feature": "drinks_per_drinking_day",
+      "mean_abs_shap": 0.0525,
+      "mean_shap": -0.0004,
+      "value_shap_corr": -0.7476,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 16,
+      "feature": "sleep_workday_hours",
+      "mean_abs_shap": 0.0483,
+      "mean_shap": 0.0001,
+      "value_shap_corr": -0.7719,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 17,
+      "feature": "height_cm",
+      "mean_abs_shap": 0.0482,
+      "mean_shap": -0.008,
+      "value_shap_corr": -0.7772,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 18,
+      "feature": "sleep_problems_or_oversleep_frequency",
+      "mean_abs_shap": 0.0475,
+      "mean_shap": -0.0003,
+      "value_shap_corr": -0.8894,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 19,
+      "feature": "highest_ever_weight_kg",
+      "mean_abs_shap": 0.0398,
+      "mean_shap": -0.0034,
+      "value_shap_corr": -0.0677,
+      "risk_direction": "decreases risk",
+      "coding": "numeric scale"
+    },
+    {
+      "rank": 20,
+      "feature": "self_rated_diet_quality",
+      "mean_abs_shap": 0.0313,
+      "mean_shap": -0.0001,
+      "value_shap_corr": 0.8384,
+      "risk_direction": "increases risk",
+      "coding": "numeric scale"
+    }
+  ],
+  "individual_examples": [
+    {
+      "case_type": "high_risk_true_positive",
+      "seqn": 62397,
+      "cycle": "2011-2012",
+      "target": 1,
+      "catboost_prob": 0.7694,
+      "logreg_prob": 0.8302,
+      "blend_prob": 0.7998,
+      "top_10_shap": [
+        {
+          "feature": "age",
+          "feature_value": 70.0,
+          "shap_log_odds": 0.7504
+        },
+        {
+          "feature": "waist_height_ratio",
+          "feature_value": 0.8207,
+          "shap_log_odds": 0.2732
+        },
+        {
+          "feature": "bmi",
+          "feature_value": 40.6,
+          "shap_log_odds": 0.2455
+        },
+        {
+          "feature": "education",
+          "feature_value": 1.0,
+          "shap_log_odds": 0.2256
+        },
+        {
+          "feature": "weight_to_highest_ratio",
+          "feature_value": 0.9711,
+          "shap_log_odds": 0.2158
+        },
+        {
+          "feature": "systolic_mean",
+          "feature_value": 126.0,
+          "shap_log_odds": 0.2073
+        },
+        {
+          "feature": "alcohol_frequency",
+          "feature_value": 0.0,
+          "shap_log_odds": 0.1453
+        },
+        {
+          "feature": "cigarettes_per_smoking_day",
+          "feature_value": 1.0,
+          "shap_log_odds": 0.135
+        },
+        {
+          "feature": "sex",
+          "feature_value": 2.0,
+          "shap_log_odds": -0.0972
+        },
+        {
+          "feature": "self_suspected_gum_disease",
+          "feature_value": 1.0,
+          "shap_log_odds": 0.0826
+        }
+      ]
+    },
+    {
+      "case_type": "low_risk_true_negative",
+      "seqn": 62161,
+      "cycle": "2011-2012",
+      "target": 0,
+      "catboost_prob": 0.0511,
+      "logreg_prob": 0.1253,
+      "blend_prob": 0.0882,
+      "top_10_shap": [
+        {
+          "feature": "age",
+          "feature_value": 22.0,
+          "shap_log_odds": -0.8807
+        },
+        {
+          "feature": "self_suspected_gum_disease",
+          "feature_value": null,
+          "shap_log_odds": -0.3506
+        },
+        {
+          "feature": "waist_height_ratio",
+          "feature_value": 0.4701,
+          "shap_log_odds": -0.3355
+        },
+        {
+          "feature": "weight_to_highest_ratio",
+          "feature_value": null,
+          "shap_log_odds": -0.2362
+        },
+        {
+          "feature": "systolic_mean",
+          "feature_value": 110.6667,
+          "shap_log_odds": -0.1901
+        },
+        {
+          "feature": "highest_ever_weight_kg",
+          "feature_value": null,
+          "shap_log_odds": 0.1725
+        },
+        {
+          "feature": "alcohol_frequency",
+          "feature_value": 0.0,
+          "shap_log_odds": 0.1494
+        },
+        {
+          "feature": "reported_weight_change_10y_kg",
+          "feature_value": null,
+          "shap_log_odds": -0.1464
+        },
+        {
+          "feature": "sex",
+          "feature_value": 1.0,
+          "shap_log_odds": 0.1217
+        },
+        {
+          "feature": "height_cm",
+          "feature_value": 172.3,
+          "shap_log_odds": -0.1107
+        }
+      ]
+    }
+  ],
+  "direction_comparison": {
+    "n_features": 20,
+    "n_matching_directions": 19,
+    "agreement_rate": 0.95,
+    "features": [
+      {
+        "feature": "age",
+        "logreg_term": "age",
+        "logreg_coef": 1.1746,
+        "odds_ratio": 3.2367,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.5994,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "waist_height_ratio",
+        "logreg_term": "waist_height_ratio",
+        "logreg_coef": 0.1239,
+        "odds_ratio": 1.1319,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1955,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "alcohol_frequency",
+        "logreg_term": "alcohol_frequency",
+        "logreg_coef": -0.5007,
+        "odds_ratio": 0.6061,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.1517,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "weight_to_highest_ratio",
+        "logreg_term": "weight_to_highest_ratio",
+        "logreg_coef": 0.1966,
+        "odds_ratio": 1.2173,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1483,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "systolic_mean",
+        "logreg_term": "systolic_mean",
+        "logreg_coef": 0.116,
+        "odds_ratio": 1.123,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1438,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "sex",
+        "logreg_term": "sex_1 (Male) - sex_2 (Female)",
+        "logreg_coef": 0.4403,
+        "odds_ratio": 1.5531,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1301,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "bmi",
+        "logreg_term": "bmi",
+        "logreg_coef": 0.1268,
+        "odds_ratio": 1.1352,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1122,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "education",
+        "logreg_term": "education",
+        "logreg_coef": -0.1958,
+        "odds_ratio": 0.8222,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.11,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "reported_weight_change_10y_kg",
+        "logreg_term": "reported_weight_change_10y_kg",
+        "logreg_coef": 0.0574,
+        "odds_ratio": 1.0591,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1094,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "self_suspected_gum_disease",
+        "logreg_term": "self_suspected_gum_disease_1 (Yes) - self_suspected_gum_disease_2 (No)",
+        "logreg_coef": 0.0637,
+        "odds_ratio": 1.0658,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.1088,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "cigarettes_per_smoking_day",
+        "logreg_term": "cigarettes_per_smoking_day",
+        "logreg_coef": -0.0016,
+        "odds_ratio": 0.9984,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.0785,
+        "catboost_direction": "increases risk",
+        "direction_match": false
+      },
+      {
+        "feature": "family_diabetes",
+        "logreg_term": "family_diabetes_1 (Yes) - family_diabetes_2 (No)",
+        "logreg_coef": 0.2495,
+        "odds_ratio": 1.2834,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.0763,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "frozen_meals_pizza_30d",
+        "logreg_term": "frozen_meals_pizza_30d",
+        "logreg_coef": -0.0132,
+        "odds_ratio": 0.9869,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.069,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "weight_kg",
+        "logreg_term": "weight_kg",
+        "logreg_coef": 0.2664,
+        "odds_ratio": 1.3053,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.0573,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "drinks_per_drinking_day",
+        "logreg_term": "drinks_per_drinking_day",
+        "logreg_coef": -0.0241,
+        "odds_ratio": 0.9762,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.0525,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "sleep_workday_hours",
+        "logreg_term": "sleep_workday_hours",
+        "logreg_coef": -0.1267,
+        "odds_ratio": 0.881,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.0483,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "height_cm",
+        "logreg_term": "height_cm",
+        "logreg_coef": -0.256,
+        "odds_ratio": 0.7742,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.0482,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "sleep_problems_or_oversleep_frequency",
+        "logreg_term": "sleep_problems_or_oversleep_frequency",
+        "logreg_coef": -0.0882,
+        "odds_ratio": 0.9156,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.0475,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "highest_ever_weight_kg",
+        "logreg_term": "highest_ever_weight_kg",
+        "logreg_coef": -0.0732,
+        "odds_ratio": 0.9294,
+        "logreg_direction": "decreases risk",
+        "catboost_mean_abs_shap": 0.0398,
+        "catboost_direction": "decreases risk",
+        "direction_match": true
+      },
+      {
+        "feature": "self_rated_diet_quality",
+        "logreg_term": "self_rated_diet_quality",
+        "logreg_coef": 0.1268,
+        "odds_ratio": 1.1352,
+        "logreg_direction": "increases risk",
+        "catboost_mean_abs_shap": 0.0313,
+        "catboost_direction": "increases risk",
+        "direction_match": true
+      }
+    ]
+  },
+  "logreg_all_terms": [
+    {
+      "term": "age",
+      "coef": 1.1746,
+      "odds_ratio": 3.2367
+    },
+    {
+      "term": "alcohol_frequency",
+      "coef": -0.5007,
+      "odds_ratio": 0.6061
+    },
+    {
+      "term": "weight_to_highest_ratio",
+      "coef": 0.1966,
+      "odds_ratio": 1.2173
+    },
+    {
+      "term": "systolic_mean",
+      "coef": 0.116,
+      "odds_ratio": 1.123
+    },
+    {
+      "term": "waist_height_ratio",
+      "coef": 0.1239,
+      "odds_ratio": 1.1319
+    },
+    {
+      "term": "bmi",
+      "coef": 0.1268,
+      "odds_ratio": 1.1352
+    },
+    {
+      "term": "education",
+      "coef": -0.1958,
+      "odds_ratio": 0.8222
+    },
+    {
+      "term": "reported_weight_change_10y_kg",
+      "coef": 0.0574,
+      "odds_ratio": 1.0591
+    },
+    {
+      "term": "cigarettes_per_smoking_day",
+      "coef": -0.0016,
+      "odds_ratio": 0.9984
+    },
+    {
+      "term": "frozen_meals_pizza_30d",
+      "coef": -0.0132,
+      "odds_ratio": 0.9869
+    },
+    {
+      "term": "highest_ever_weight_kg",
+      "coef": -0.0732,
+      "odds_ratio": 0.9294
+    },
+    {
+      "term": "sleep_workday_hours",
+      "coef": -0.1267,
+      "odds_ratio": 0.881
+    },
+    {
+      "term": "height_cm",
+      "coef": -0.256,
+      "odds_ratio": 0.7742
+    },
+    {
+      "term": "drinks_per_drinking_day",
+      "coef": -0.0241,
+      "odds_ratio": 0.9762
+    },
+    {
+      "term": "sleep_problems_or_oversleep_frequency",
+      "coef": -0.0882,
+      "odds_ratio": 0.9156
+    },
+    {
+      "term": "self_rated_diet_quality",
+      "coef": 0.1268,
+      "odds_ratio": 1.1352
+    },
+    {
+      "term": "weight_kg",
+      "coef": 0.2664,
+      "odds_ratio": 1.3053
+    },
+    {
+      "term": "missing_alcohol_frequency",
+      "coef": 0.1194,
+      "odds_ratio": 1.1268
+    },
+    {
+      "term": "missing_weight_to_highest_ratio",
+      "coef": -0.0418,
+      "odds_ratio": 0.9591
+    },
+    {
+      "term": "missing_systolic_mean",
+      "coef": 0.0134,
+      "odds_ratio": 1.0134
+    },
+    {
+      "term": "missing_waist_height_ratio",
+      "coef": -0.1176,
+      "odds_ratio": 0.8891
+    },
+    {
+      "term": "missing_bmi",
+      "coef": 0.018,
+      "odds_ratio": 1.0181
+    },
+    {
+      "term": "missing_education",
+      "coef": 0.2756,
+      "odds_ratio": 1.3174
+    },
+    {
+      "term": "missing_reported_weight_change_10y_kg",
+      "coef": -0.092,
+      "odds_ratio": 0.9121
+    },
+    {
+      "term": "missing_cigarettes_per_smoking_day",
+      "coef": -0.3803,
+      "odds_ratio": 0.6836
+    },
+    {
+      "term": "missing_frozen_meals_pizza_30d",
+      "coef": 0.232,
+      "odds_ratio": 1.2611
+    },
+    {
+      "term": "missing_highest_ever_weight_kg",
+      "coef": 0.317,
+      "odds_ratio": 1.373
+    },
+    {
+      "term": "missing_sleep_workday_hours",
+      "coef": -0.1025,
+      "odds_ratio": 0.9026
+    },
+    {
+      "term": "missing_height_cm",
+      "coef": -0.2537,
+      "odds_ratio": 0.7759
+    },
+    {
+      "term": "missing_drinks_per_drinking_day",
+      "coef": 0.0458,
+      "odds_ratio": 1.0469
+    },
+    {
+      "term": "missing_sleep_problems_or_oversleep_frequency",
+      "coef": 0.0288,
+      "odds_ratio": 1.0293
+    },
+    {
+      "term": "missing_self_rated_diet_quality",
+      "coef": -0.2136,
+      "odds_ratio": 0.8076
+    },
+    {
+      "term": "missing_weight_kg",
+      "coef": 0.0253,
+      "odds_ratio": 1.0256
+    },
+    {
+      "term": "sex_1",
+      "coef": 0.1495,
+      "odds_ratio": 1.1612
+    },
+    {
+      "term": "sex_2",
+      "coef": -0.2908,
+      "odds_ratio": 0.7477
+    },
+    {
+      "term": "self_suspected_gum_disease_1",
+      "coef": 0.1042,
+      "odds_ratio": 1.1099
+    },
+    {
+      "term": "self_suspected_gum_disease_2",
+      "coef": 0.0406,
+      "odds_ratio": 1.0414
+    },
+    {
+      "term": "self_suspected_gum_disease_missing",
+      "coef": -0.2861,
+      "odds_ratio": 0.7512
+    },
+    {
+      "term": "family_diabetes_1",
+      "coef": 0.1265,
+      "odds_ratio": 1.1349
+    },
+    {
+      "term": "family_diabetes_2",
+      "coef": -0.123,
+      "odds_ratio": 0.8843
+    },
+    {
+      "term": "family_diabetes_missing",
+      "coef": -0.1449,
+      "odds_ratio": 0.8651
+    }
+  ],
+  "temporal_validation": {
+    "train_cycles": [
+      "2011-2012",
+      "2013-2014",
+      "2015-2016"
+    ],
+    "test_cycle": "2017-2018",
+    "train_rows": 9599,
+    "train_positive_rate": 0.2913,
+    "test_rows": 2779,
+    "test_positive_rate": 0.3127,
+    "results": [
+      {
+        "model": "LogReg",
+        "threshold": 0.313,
+        "cv_roc_auc": 0.7626,
+        "temp_roc_auc": 0.7542,
+        "auc_diff": -0.0084,
+        "cv_pr_auc": 0.5448,
+        "temp_pr_auc": 0.541,
+        "cv_f2": 0.6439,
+        "temp_f2": 0.6627,
+        "temp_recall": 0.7204,
+        "temp_specificity": 0.6749,
+        "temp_precision": 0.502,
+        "cv_brier": 0.1723,
+        "temp_brier": 0.1799,
+        "tp": 626,
+        "fp": 621,
+        "tn": 1289,
+        "fn": 243
+      },
+      {
+        "model": "Random Forest",
+        "threshold": 0.343,
+        "cv_roc_auc": 0.761,
+        "temp_roc_auc": 0.7452,
+        "auc_diff": -0.0158,
+        "cv_pr_auc": 0.5414,
+        "temp_pr_auc": 0.5351,
+        "cv_f2": 0.6372,
+        "temp_f2": 0.638,
+        "temp_recall": 0.6939,
+        "temp_specificity": 0.6613,
+        "temp_precision": 0.4824,
+        "cv_brier": 0.1726,
+        "temp_brier": 0.1813,
+        "tp": 603,
+        "fp": 647,
+        "tn": 1263,
+        "fn": 266
+      },
+      {
+        "model": "CatBoost",
+        "threshold": 0.326,
+        "cv_roc_auc": 0.7641,
+        "temp_roc_auc": 0.7505,
+        "auc_diff": -0.0136,
+        "cv_pr_auc": 0.544,
+        "temp_pr_auc": 0.5397,
+        "cv_f2": 0.6438,
+        "temp_f2": 0.6511,
+        "temp_recall": 0.7066,
+        "temp_specificity": 0.6728,
+        "temp_precision": 0.4956,
+        "cv_brier": 0.1718,
+        "temp_brier": 0.1807,
+        "tp": 614,
+        "fp": 625,
+        "tn": 1285,
+        "fn": 255
+      },
+      {
+        "model": "Blend (50% LR + 50% CB)",
+        "threshold": 0.319,
+        "cv_roc_auc": 0.7665,
+        "temp_roc_auc": 0.7556,
+        "auc_diff": -0.0109,
+        "cv_pr_auc": 0.549,
+        "temp_pr_auc": 0.544,
+        "cv_f2": 0.6462,
+        "temp_f2": 0.6685,
+        "temp_recall": 0.7273,
+        "temp_specificity": 0.6759,
+        "temp_precision": 0.5052,
+        "cv_brier": 0.171,
+        "temp_brier": 0.1791,
+        "tp": 632,
+        "fp": 619,
+        "tn": 1291,
+        "fn": 237
+      }
+    ]
+  }
+}
