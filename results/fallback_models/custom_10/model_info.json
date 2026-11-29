@@ -1,0 +1,60 @@
+{
+  "feature_set": "custom_10",
+  "model_type": "blend_50_logreg_50_catboost",
+  "train_rows": 12378,
+  "features": [
+    "age",
+    "sex",
+    "bmi",
+    "family_diabetes",
+    "alcohol_frequency",
+    "smoking_status",
+    "nightly_urination_count_5plus",
+    "self_rated_teeth_and_gums",
+    "urge_urinary_leakage",
+    "highest_ever_weight_kg"
+  ],
+  "raw_input_cols": [
+    "age",
+    "sex",
+    "bmi",
+    "family_diabetes",
+    "alcohol_frequency",
+    "smoking_status",
+    "nightly_urination_count_5plus",
+    "self_rated_teeth_and_gums",
+    "urge_urinary_leakage",
+    "highest_ever_weight_kg"
+  ],
+  "catboost_cat_cols": [
+    "sex",
+    "family_diabetes",
+    "smoking_status",
+    "urge_urinary_leakage"
+  ],
+  "weights": {
+    "logreg": 0.5,
+    "catboost": 0.5
+  },
+  "locked_cv_threshold": 0.322,
+  "cv_metrics": {
+    "threshold": 0.322,
+    "roc_auc": 0.7598,
+    "pr_auc": 0.5347,
+    "f2": 0.635,
+    "recall": 0.6851,
+    "specificity": 0.7014,
+    "precision": 0.4911,
+    "tp": 2511,
+    "fp": 2602,
+    "tn": 6111,
+    "fn": 1154,
+    "brier": 0.1732
+  },
+  "files": {
+    "logreg": "logreg.joblib",
+    "catboost": "catboost.cbm",
+    "catboost_prep": "catboost_prep.joblib"
+  },
+  "reload_max_diff": 0.0
+}
