@@ -1,0 +1,124 @@
+{
+  "cycle": "2009-2010",
+  "cohort_rows": 4646,
+  "positive_rate": 0.3201,
+  "seqn_overlap_with_2011_2018": 0,
+  "model_comparison": [
+    {
+      "model": "practical_20 (Locked Primary)",
+      "available_raw_cols": "19/19",
+      "locked_thr": 0.319,
+      "ext_roc_auc": 0.7634,
+      "ext_pr_auc": 0.5749,
+      "ext_f2": 0.6546,
+      "ext_recall": 0.7007,
+      "ext_specificity": 0.6933,
+      "ext_precision": 0.5182,
+      "ext_brier": 0.1786,
+      "undiag_diabetes_recall": 0.8559,
+      "undiag_diabetes_caught": "101/118",
+      "tp": 1042,
+      "fp": 969,
+      "tn": 2190,
+      "fn": 445
+    },
+    {
+      "model": "no_device_15 (Fallback)",
+      "available_raw_cols": "14/14",
+      "locked_thr": 0.319,
+      "ext_roc_auc": 0.7635,
+      "ext_pr_auc": 0.5708,
+      "ext_f2": 0.6579,
+      "ext_recall": 0.7075,
+      "ext_specificity": 0.685,
+      "ext_precision": 0.5139,
+      "ext_brier": 0.1785,
+      "undiag_diabetes_recall": 0.822,
+      "undiag_diabetes_caught": "97/118",
+      "tp": 1052,
+      "fp": 995,
+      "tn": 2164,
+      "fn": 435
+    },
+    {
+      "model": "custom_10 (Fallback)",
+      "available_raw_cols": "10/10",
+      "locked_thr": 0.322,
+      "ext_roc_auc": 0.7597,
+      "ext_pr_auc": 0.5652,
+      "ext_f2": 0.6365,
+      "ext_recall": 0.6759,
+      "ext_specificity": 0.7018,
+      "ext_precision": 0.5162,
+      "ext_brier": 0.1801,
+      "undiag_diabetes_recall": 0.8136,
+      "undiag_diabetes_caught": "96/118",
+      "tp": 1005,
+      "fp": 942,
+      "tn": 2217,
+      "fn": 482
+    },
+    {
+      "model": "ada_like_7 (Baseline Blend)",
+      "available_raw_cols": "7/7",
+      "locked_thr": 0.344,
+      "ext_roc_auc": 0.7478,
+      "ext_pr_auc": 0.5408,
+      "ext_f2": 0.6249,
+      "ext_recall": 0.6584,
+      "ext_specificity": 0.7132,
+      "ext_precision": 0.5194,
+      "ext_brier": 0.1835,
+      "undiag_diabetes_recall": 0.839,
+      "undiag_diabetes_caught": "99/118",
+      "tp": 979,
+      "fp": 906,
+      "tn": 2253,
+      "fn": 508
+    }
+  ],
+  "primary_2018_vs_2009": [
+    {
+      "metric": "ROC-AUC",
+      "test_2011_2018": 0.7659,
+      "external_2009_2010": 0.7634,
+      "external_95_ci": "[0.7489, 0.7773]",
+      "delta": -0.0025
+    },
+    {
+      "metric": "PR-AUC",
+      "test_2011_2018": 0.5551,
+      "external_2009_2010": 0.5749,
+      "external_95_ci": "[0.5519, 0.5997]",
+      "delta": 0.0198
+    },
+    {
+      "metric": "F2 (thr=0.319)",
+      "test_2011_2018": 0.6466,
+      "external_2009_2010": 0.6546,
+      "external_95_ci": "[0.6343, 0.6747]",
+      "delta": 0.008
+    },
+    {
+      "metric": "Recall",
+      "test_2011_2018": 0.702,
+      "external_2009_2010": 0.7007,
+      "external_95_ci": "[0.6759, 0.7249]",
+      "delta": -0.0013
+    },
+    {
+      "metric": "Specificity",
+      "test_2011_2018": 0.6948,
+      "external_2009_2010": 0.6933,
+      "external_95_ci": "[0.6771, 0.7097]",
+      "delta": -0.0015
+    },
+    {
+      "metric": "Brier Score",
+      "test_2011_2018": 0.1709,
+      "external_2009_2010": 0.1786,
+      "external_95_ci": "[0.1742, 0.1830]",
+      "delta": 0.0077
+    }
+  ]
+}
