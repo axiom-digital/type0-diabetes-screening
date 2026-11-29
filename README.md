@@ -65,13 +65,14 @@ Notebooks in order:
 2. notebooks/02_preprocessing.ipynb - Leakage-safe preprocessing pipelines for linear and tree models.
 3. notebooks/03_feature_selection.ipynb - Feature set comparison (from ADA-like 7 up to all 63 features) and selection of practical_20.
 4. notebooks/04a_logreg.ipynb - Regularized Logistic Regression tuning and threshold analysis.
-5. notebooks/04b_rf.ipynb - Random Forest tuning and calibration check.
+5. notebooks/04b_random_forest.ipynb - Random Forest tuning and calibration check.
 6. notebooks/04c_catboost.ipynb - CatBoost tuning, missing-value handling, and calibration check.
 7. notebooks/05a_model_comparison.ipynb - Cross-validation comparison, calibration, blending, and locking the final model.
 8. notebooks/05b_error_analysis.ipynb - Subgroup performance (age, sex, BMI, cycle, family history), error profiles, and clinical severity.
 9. notebooks/05c_explainability_and_temporal.ipynb - TreeSHAP feature importance, model agreement, and 2017-2018 temporal validation.
 10. notebooks/05d_subset_models.ipynb - Cycle-specific and age-36+ subset experiments.
 11. notebooks/06_final_test.ipynb - Single-shot evaluation on results/test.csv, bootstrap CIs, learning curve, and model export.
+12. notebooks/07_app_fallback_models.ipynb - Shorter 50/50 blend fallback models (no_device_15, custom_10, ada_like_7) trained on train.csv.
 
 Saved final model files:
 - results/models/logreg_practical20.joblib - Fitted Logistic Regression pipeline
@@ -80,6 +81,7 @@ Saved final model files:
 - results/models/model_info.json - Feature list, blend weights, and locked threshold (0.319)
 - results/final_metrics.json - Full held-out test metrics and bootstrap CIs
 - results/final_test_predictions.csv - Out-of-sample test probabilities and predictions
+- results/fallback_models/ - Saved 15-, 10-, and 7-feature fallback blend models and CV thresholds
 
 ## 4. Setup and How to Run
 
