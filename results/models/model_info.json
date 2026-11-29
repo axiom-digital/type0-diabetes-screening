@@ -1,0 +1,59 @@
+{
+  "model_name": "blend_50_logreg_50_catboost",
+  "feature_set": "practical_20",
+  "features": [
+    "age",
+    "alcohol_frequency",
+    "weight_to_highest_ratio",
+    "systolic_mean",
+    "waist_height_ratio",
+    "bmi",
+    "sex",
+    "education",
+    "reported_weight_change_10y_kg",
+    "cigarettes_per_smoking_day",
+    "frozen_meals_pizza_30d",
+    "highest_ever_weight_kg",
+    "sleep_workday_hours",
+    "self_suspected_gum_disease",
+    "height_cm",
+    "drinks_per_drinking_day",
+    "family_diabetes",
+    "sleep_problems_or_oversleep_frequency",
+    "self_rated_diet_quality",
+    "weight_kg"
+  ],
+  "raw_input_columns": [
+    "age",
+    "alcohol_frequency",
+    "systolic_mean",
+    "waist_height_ratio",
+    "bmi",
+    "sex",
+    "education",
+    "reported_weight_change_10y_kg",
+    "cigarettes_per_smoking_day",
+    "frozen_meals_pizza_30d",
+    "highest_ever_weight_kg",
+    "sleep_workday_hours",
+    "self_suspected_gum_disease",
+    "height_cm",
+    "drinks_per_drinking_day",
+    "family_diabetes",
+    "sleep_problems_or_oversleep_frequency",
+    "self_rated_diet_quality",
+    "weight_kg"
+  ],
+  "locked_threshold": 0.319,
+  "weights": {
+    "logreg": 0.5,
+    "catboost": 0.5
+  },
+  "artifacts": {
+    "logreg_pipeline": "results/models/logreg_practical20.joblib",
+    "catboost_preprocessor": "results/models/catboost_prep_practical20.joblib",
+    "catboost_model": "results/models/catboost_practical20.cbm"
+  },
+  "train_rows": 12378,
+  "seed": 42
+}

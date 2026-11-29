@@ -1,0 +1,262 @@
+{
+  "primary_model": "blend_50_logreg_50_catboost",
+  "feature_set": "practical_20",
+  "locked_threshold": 0.319,
+  "train_rows": 12378,
+  "test_rows": 3095,
+  "test_positive_rate": 0.296,
+  "primary_test_metrics_with_95_ci": [
+    {
+      "metric": "ROC-AUC",
+      "key": "roc_auc",
+      "cv_oof": 0.7665,
+      "test_point": 0.7659,
+      "ci_95_low": 0.7476,
+      "ci_95_high": 0.7834,
+      "formatted_95_ci": "0.7659 [0.7476, 0.7834]"
+    },
+    {
+      "metric": "PR-AUC",
+      "key": "pr_auc",
+      "cv_oof": 0.549,
+      "test_point": 0.5551,
+      "ci_95_low": 0.5264,
+      "ci_95_high": 0.5841,
+      "formatted_95_ci": "0.5551 [0.5264, 0.5841]"
+    },
+    {
+      "metric": "F2 (thr=0.319)",
+      "key": "f2",
+      "cv_oof": 0.6462,
+      "test_point": 0.6466,
+      "ci_95_low": 0.6208,
+      "ci_95_high": 0.6707,
+      "formatted_95_ci": "0.6466 [0.6208, 0.6707]"
+    },
+    {
+      "metric": "Recall",
+      "key": "recall",
+      "cv_oof": 0.6993,
+      "test_point": 0.702,
+      "ci_95_low": 0.6714,
+      "ci_95_high": 0.7304,
+      "formatted_95_ci": "0.7020 [0.6714, 0.7304]"
+    },
+    {
+      "metric": "Specificity",
+      "key": "specificity",
+      "cv_oof": 0.7007,
+      "test_point": 0.6948,
+      "ci_95_low": 0.6746,
+      "ci_95_high": 0.7127,
+      "formatted_95_ci": "0.6948 [0.6746, 0.7127]"
+    },
+    {
+      "metric": "Precision",
+      "key": "precision",
+      "cv_oof": 0.4956,
+      "test_point": 0.4916,
+      "ci_95_low": 0.4735,
+      "ci_95_high": 0.5093,
+      "formatted_95_ci": "0.4916 [0.4735, 0.5093]"
+    },
+    {
+      "metric": "Brier Score",
+      "key": "brier",
+      "cv_oof": 0.171,
+      "test_point": 0.1709,
+      "ci_95_low": 0.1657,
+      "ci_95_high": 0.1765,
+      "formatted_95_ci": "0.1709 [0.1657, 0.1765]"
+    }
+  ],
+  "test_model_comparison": [
+    {
+      "model": "ADA-like 7 (baseline)",
+      "feature_set": "ada_like_7",
+      "locked_thr": 0.319,
+      "cv_roc_auc": 0.7408,
+      "test_roc_auc": 0.7445,
+      "cv_pr_auc": 0.5014,
+      "test_pr_auc": 0.5123,
+      "pr_lift": 1.73,
+      "cv_f2": 0.6059,
+      "test_f2": 0.6033,
+      "test_recall": 0.6452,
+      "test_specificity": 0.7049,
+      "test_precision": 0.4789,
+      "test_brier": 0.1783,
+      "tp": 591,
+      "fp": 643,
+      "tn": 1536,
+      "fn": 325,
+      "extra_tp_vs_ada": 0
+    },
+    {
+      "model": "LogReg (single)",
+      "feature_set": "practical_20",
+      "locked_thr": 0.313,
+      "cv_roc_auc": 0.7626,
+      "test_roc_auc": 0.7609,
+      "cv_pr_auc": 0.5448,
+      "test_pr_auc": 0.5422,
+      "pr_lift": 1.83,
+      "cv_f2": 0.6439,
+      "test_f2": 0.6464,
+      "test_recall": 0.6998,
+      "test_specificity": 0.7003,
+      "test_precision": 0.4954,
+      "test_brier": 0.1728,
+      "tp": 641,
+      "fp": 653,
+      "tn": 1526,
+      "fn": 275,
+      "extra_tp_vs_ada": 50
+    },
+    {
+      "model": "Random Forest (single)",
+      "feature_set": "practical_20",
+      "locked_thr": 0.343,
+      "cv_roc_auc": 0.761,
+      "test_roc_auc": 0.7593,
+      "cv_pr_auc": 0.5414,
+      "test_pr_auc": 0.5423,
+      "pr_lift": 1.83,
+      "cv_f2": 0.6372,
+      "test_f2": 0.6399,
+      "test_recall": 0.6921,
+      "test_specificity": 0.6989,
+      "test_precision": 0.4915,
+      "test_brier": 0.173,
+      "tp": 634,
+      "fp": 656,
+      "tn": 1523,
+      "fn": 282,
+      "extra_tp_vs_ada": 43
+    },
+    {
+      "model": "CatBoost (single)",
+      "feature_set": "practical_20",
+      "locked_thr": 0.326,
+      "cv_roc_auc": 0.7641,
+      "test_roc_auc": 0.7654,
+      "cv_pr_auc": 0.544,
+      "test_pr_auc": 0.5582,
+      "pr_lift": 1.89,
+      "cv_f2": 0.6438,
+      "test_f2": 0.6476,
+      "test_recall": 0.7041,
+      "test_specificity": 0.6921,
+      "test_precision": 0.4901,
+      "test_brier": 0.1709,
+      "tp": 645,
+      "fp": 671,
+      "tn": 1508,
+      "fn": 271,
+      "extra_tp_vs_ada": 54
+    },
+    {
+      "model": "Blend 50/50 LR+CB (locked final)",
+      "feature_set": "practical_20",
+      "locked_thr": 0.319,
+      "cv_roc_auc": 0.7665,
+      "test_roc_auc": 0.7659,
+      "cv_pr_auc": 0.549,
+      "test_pr_auc": 0.5551,
+      "pr_lift": 1.88,
+      "cv_f2": 0.6462,
+      "test_f2": 0.6466,
+      "test_recall": 0.702,
+      "test_specificity": 0.6948,
+      "test_precision": 0.4916,
+      "test_brier": 0.1709,
+      "tp": 643,
+      "fp": 665,
+      "tn": 1514,
+      "fn": 273,
+      "extra_tp_vs_ada": 52
+    }
+  ],
+  "test_referral_table": [
+    {
+      "referral_rate": 0.2,
+      "referred_count": 619,
+      "cutoff_prob": 0.4846,
+      "recall": 0.3897,
+      "specificity": 0.8798,
+      "precision": 0.5767,
+      "lift_vs_random": 1.95,
+      "f2": 0.4168,
+      "tp": 357,
+      "fp": 262,
+      "tn": 1917,
+      "fn": 559,
+      "ada_tp_at_same_budget": 331,
+      "extra_tp_vs_ada": 26
+    },
+    {
+      "referral_rate": 0.3,
+      "referred_count": 928,
+      "cutoff_prob": 0.413,
+      "recall": 0.5513,
+      "specificity": 0.8059,
+      "precision": 0.5442,
+      "lift_vs_random": 1.84,
+      "f2": 0.5499,
+      "tp": 505,
+      "fp": 423,
+      "tn": 1756,
+      "fn": 411,
+      "ada_tp_at_same_budget": 471,
+      "extra_tp_vs_ada": 34
+    },
+    {
+      "referral_rate": 0.4,
+      "referred_count": 1238,
+      "cutoff_prob": 0.3348,
+      "recall": 0.6779,
+      "specificity": 0.7168,
+      "precision": 0.5016,
+      "lift_vs_random": 1.69,
+      "f2": 0.6334,
+      "tp": 621,
+      "fp": 617,
+      "tn": 1562,
+      "fn": 295,
+      "ada_tp_at_same_budget": 594,
+      "extra_tp_vs_ada": 27
+    }
+  ],
+  "topic_group_shap_share": [
+    {
+      "topic_group": "Demographics & Age",
+      "mean_abs_shap": 0.8395,
+      "share_pct": 35.6
+    },
+    {
+      "topic_group": "Body Size & Central Adiposity",
+      "mean_abs_shap": 0.4132,
+      "share_pct": 17.52
+    },
+    {
+      "topic_group": "Alcohol, Smoking & Diet",
+      "mean_abs_shap": 0.383,
+      "share_pct": 16.24
+    },
+    {
+      "topic_group": "Long-Term Weight History",
+      "mean_abs_shap": 0.2975,
+      "share_pct": 12.62
+    },
+    {
+      "topic_group": "Sleep, Family & Oral Health",
+      "mean_abs_shap": 0.2809,
+      "share_pct": 11.91
+    },
+    {
+      "topic_group": "Blood Pressure",
+      "mean_abs_shap": 0.1438,
+      "share_pct": 6.1
+    }
+  ]
+}
