@@ -67,6 +67,7 @@ Additional validation checks:
 | Validation and Analysis | 05a_model_comparison, 05b_error_analysis, 05c_explainability_and_temporal, 05d_subset_models | Model blending, subgroup/severity analysis, TreeSHAP, temporal and subset checks |
 | Final Evaluation | 06_final_test | Single-shot test evaluation, bootstrap CIs, 1500-tree learning curve, model export |
 | App Fallbacks | 07_app_fallback_models | Train-only 50/50 fallback tiers (no_device_15, custom_10, ada_like_7) |
+| External Years (separate branches) | 08_external_validation_2009_2010, 08_external_validation_2021_2023 | Out-of-time checks on NHANES 2009-2010 (0.7634 AUC) and 2021-2023 (0.7411 AUC) |
 
 ### Key Folders
 
